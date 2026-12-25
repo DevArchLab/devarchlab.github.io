@@ -29,6 +29,9 @@ export default defineConfig({
       ] },
       { text: 'Messaging', items: [
         { text: 'Publish–subscribe', link: '/patterns/events' }
+      ] },
+      { text: 'iOS · UIKit', items: [
+        { text: 'Collection & table views', link: '/ios/collection-table-views' }
       ] }
     ],
     outline: { label: 'On this page', level: 2 },

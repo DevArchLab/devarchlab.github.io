@@ -15,6 +15,10 @@ Six small JavaScript programs follow one reading list. Run a diagram in your bro
 | Which reads can skip storage? | [Cache-aside](/patterns/cache) |
 | Who hears about a saved book? | [Publish–subscribe](/patterns/events) |
 
+## Try UIKit in Swift
+
+[Collection and table views](/ios/collection-table-views) shows the same books in a compact grid and a list. Select a book, reverse the order and follow its index path.
+
 ## Run a trace
 
 With Node.js 22 and a checkout of the [public repository](https://github.com/DevArchLab/devarchlab.github.io), run this command from the repository root. The examples use only built-in JavaScript features.
