@@ -1,0 +1,35 @@
+<p class="chapter">Foundations · 02</p>
+
+# Code examples
+
+Six small JavaScript programs follow one reading list. Run a diagram in your browser or step through the same functions in Node.js.
+
+## Pick a question
+
+| Question | Interactive lesson |
+| --- | --- |
+| Where does a 404 come from? | [Request lifecycle](/) |
+| Who tells the button to change? | [MVC](/patterns/mvc) |
+| How can the label follow the model? | [MVVM](/patterns/mvvm) |
+| What changes when I go offline? | [Repository](/patterns/repository) |
+| Which reads can skip storage? | [Cache-aside](/patterns/cache) |
+| Who hears about a saved book? | [Publish–subscribe](/patterns/events) |
+
+## Run a trace
+
+With Node.js 22 and a checkout of the [public repository](https://github.com/DevArchLab/devarchlab.github.io), run this command from the repository root. The examples use only built-in JavaScript features.
+
+```sh
+node --input-type=module -e '
+  import { request } from "./examples/request.js"
+  for (const [node, message] of request(42)) {
+    console.log(["Client", "API", "Database"][node], message)
+  }
+'
+```
+
+Change `42` to `99`. The API will return a different status even though the request visits the same three components.
+
+## Test a change
+
+Run `npm test` to check all twelve scenarios. In [cache.js](https://github.com/DevArchLab/devarchlab.github.io/blob/main/examples/cache.js), try starting with a cached entry for book 41 instead of 42. Predict which test will fail before you run the suite again.

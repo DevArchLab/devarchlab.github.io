@@ -1,0 +1,37 @@
+import { defineConfig } from 'vitepress'
+
+export default defineConfig({
+  title: 'DevArchLab',
+  description: 'Learn software architecture by tracing the same reading list through six working examples.',
+  head: [['link', { rel: 'icon', href: '/mark.svg' }]],
+  themeConfig: {
+    logo: '/mark.svg',
+    search: { provider: 'local', options: { translations: {
+      button: { buttonText: 'Search handbook', buttonAriaLabel: 'Search handbook' }
+    } } },
+    nav: [
+      { text: 'Handbook', link: '/', activeMatch: '^/(?!examples)' },
+      { text: 'Code examples', link: '/examples' }
+    ],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/DevArchLab/devarchlab.github.io' }],
+    sidebar: [
+      { text: 'Foundations', items: [
+        { text: 'Request lifecycle', link: '/' },
+        { text: 'Code examples', link: '/examples' }
+      ] },
+      { text: 'UI architecture', items: [
+        { text: 'MVC', link: '/patterns/mvc' },
+        { text: 'MVVM', link: '/patterns/mvvm' }
+      ] },
+      { text: 'Data access', items: [
+        { text: 'Repository pattern', link: '/patterns/repository' },
+        { text: 'Cache-aside', link: '/patterns/cache' }
+      ] },
+      { text: 'Messaging', items: [
+        { text: 'Publish–subscribe', link: '/patterns/events' }
+      ] }
+    ],
+    outline: { label: 'On this page', level: 2 },
+    docFooter: { prev: 'Previous', next: 'Next' }
+  }
+})

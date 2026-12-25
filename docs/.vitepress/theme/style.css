@@ -1,0 +1,150 @@
+:root {
+  --vp-c-brand-1: #5543cf;
+  --vp-c-brand-2: #6452e8;
+  --vp-c-brand-3: #5543cf;
+  --vp-c-text-1: #192134;
+  --vp-c-text-2: #515d72;
+  --vp-sidebar-bg-color: #f8f9fc;
+  --vp-c-divider: #e3e7ef;
+  --vp-sidebar-width: 260px;
+  --ink: #614ee1;
+  --dots: #dbe0ed;
+}
+.dark {
+  --vp-c-brand-1: #b8afff;
+  --vp-c-text-1: #f1f3fd;
+  --vp-c-text-2: #b5bed0;
+  --vp-sidebar-bg-color: #191a23;
+  --vp-c-divider: #343646;
+  --dots: #373949;
+}
+.VPNavBarTitle .title { font-size: 19px; font-weight: 720; letter-spacing: -.6px }
+.VPNavBarTitle img.logo { height: 30px }
+.VPSidebar { border-right: 1px solid var(--vp-c-divider) }
+.VPSidebar .group + .group { border-top: 0; padding-top: 10px }
+.VPSidebarItem.level-0 > .item .text {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.25px;
+  color: var(--vp-c-text-2);
+  margin-bottom: 4px;
+}
+.VPSidebarItem.level-1 .item {
+  padding: 2px 12px;
+  margin: 2px -12px;
+  border-radius: 7px;
+}
+.VPSidebarItem.level-1 .item:hover { background: var(--vp-c-default-soft) }
+.VPSidebarItem.level-1.is-active .item { background: var(--vp-c-brand-soft) }
+.VPSidebarItem.level-1.is-active .text { font-weight: 620 }
+.VPDoc .content-container { max-width: 780px }
+.vp-doc h1 { font-size: clamp(32px,3vw,42px); line-height: 1.18; letter-spacing: -.045em }
+.vp-doc h1 + p { color: var(--vp-c-text-2); font-size: 18px; line-height: 1.65; margin: 14px 0 26px }
+.vp-doc h2 { letter-spacing: -.025em; margin-top: 38px }
+.vp-doc .chapter {
+  color: var(--vp-c-brand-1);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  margin: 0 0 12px;
+}
+.trace {
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 16px;
+  box-shadow: 0 5px 18px #23327008, 0 2px 4px #23327005;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.trace svg {
+  width: 18px; height: 18px;
+  fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.trace header, .trace footer, .trace strong, .trace button, .trace .readout {
+  display: flex; align-items: center; gap: 8px; font-size: 14px;
+}
+.trace header, .trace footer { padding: 13px 19px }
+.trace header { justify-content: space-between }
+.trace strong svg { color: var(--vp-c-brand-1) }
+.trace button { border-radius: 7px; justify-content: center; font-weight: 550 }
+.trace button:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px }
+.trace .choices { display: flex; background: var(--vp-c-bg-soft); border-radius: 8px; padding: 3px }
+.trace .choices button { padding: 3px 12px; line-height: 22px; font-size: 13px; color: var(--vp-c-text-2) }
+.trace .choices [aria-pressed=true] { background: var(--vp-c-bg); color: var(--vp-c-brand-1); box-shadow: 0 1px 4px #14154625 }
+.trace .board {
+  display: grid;
+  grid-template-columns: 1fr .52fr 1fr .52fr 1fr;
+  align-items: center;
+  padding: 44px 6%;
+  background: radial-gradient(var(--dots) .85px, transparent 1px) center/15px 15px, var(--vp-sidebar-bg-color);
+  border-block: 1px solid var(--vp-c-divider);
+}
+.trace .unit {
+  display: grid; justify-items: center;
+  background: var(--vp-c-bg);
+  box-shadow: 0 3px 6px #23255e0a;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  padding: 16px 2px;
+  font-size: clamp(12px, 2.6cqw, 16px);
+  line-height: 1.5;
+}
+.unit-0 { --tone: #3978eb }
+.unit-1 { --tone: #8760e7 }
+.unit-2 { --tone: #109a86 }
+.trace .unit.current {
+  border-color: var(--tone);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone) 14%, transparent);
+}
+.trace .unit svg {
+  color: var(--tone); width: 42px; height: 42px; padding: 9px;
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  border-radius: 11px;
+  margin-bottom: 9px;
+}
+.trace .unit small { color: var(--vp-c-text-2); font-size: 12px }
+.trace .edge { position: relative; color: var(--vp-c-text-3); margin: 0 5px }
+.edge span {
+  position: absolute; bottom: 18px; text-align: center; left: -5px; right: -5px;
+  font: 11px var(--vp-font-family-mono); color: var(--vp-c-text-2);
+}
+.edge i { display: block; border-top: 1.5px solid; position: relative }
+.edge i + i { transform: rotate(180deg); margin-top: 10px }
+.edge i::after {
+  content: ''; position: absolute; right: 0; top: -4px; width: 7px; height: 7px;
+  border-right: 1.5px solid; border-top: 1.5px solid; transform: rotate(45deg);
+}
+.edge.forward i:first-of-type, .edge.back i:last-of-type { color: var(--vp-c-brand-1) }
+.trace .readout { gap: 14px; padding: 12px 19px; min-height: 68px; line-height: 1.5 }
+.trace .readout span {
+  color: var(--vp-c-brand-1); font: 600 12px var(--vp-font-family-mono);
+  white-space: nowrap;
+}
+.trace footer { border-top: 1px solid var(--vp-c-divider) }
+.trace footer button { width: 36px; height: 36px; border: 1px solid var(--vp-c-divider) }
+.trace footer button:disabled { opacity: .38; cursor: default }
+.trace footer button:not(:disabled):hover { color: var(--vp-c-brand-1); border-color: currentColor }
+.trace footer .play { background: var(--ink); color: white; width: 114px; border: 0 }
+.trace footer .play:not(:disabled):hover { background: #4d3bbf; color: white }
+.trace .progress { flex: 1; display: flex; gap: 4px; margin: 0 10px }
+.progress i { height: 4px; flex: 1; border-radius: 4px; background: var(--vp-c-divider) }
+.progress .done { background: var(--ink) }
+@container (max-width: 500px) {
+  .trace .board { padding: 32px 3%; grid-template-columns: 1fr .3fr 1fr .3fr 1fr }
+  .trace .unit { font-size: clamp(10px, 3.25cqw, 14px); padding: 12px 0 }
+  .trace .unit small, .trace .edge span { display: none }
+  .trace .readout { align-items: start; flex-direction: column; gap: 6px; min-height: 94px }
+  .trace header, .trace footer, .trace .readout { padding: 12px }
+  .trace .choices button { padding: 4px 7px; font-size: 12px }
+  .trace strong { font-size: 13px; gap: 5px }
+  .trace .progress { margin: 0; gap: 2px }
+  .trace footer .play { width: 98px; gap: 4px }
+}
+@container (max-width: 340px) {
+  .trace strong svg, .trace .progress i { display: none }
+  .trace header { flex-wrap: wrap }
+  .trace footer { gap: 5px }
+}
