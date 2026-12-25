@@ -2,13 +2,13 @@
 import ComposedLibrary from '../.vitepress/theme/ComposedLibrary.vue'
 </script>
 
-<p class="chapter">Android · Compose · 02 · <a href="/ios/compositional-layouts.html">iOS version</a></p>
+<p class="chapter">Android · Compose · 02 · <a href="/ios/compositional-layouts.html">UIKit</a> · <a href="/ios/swiftui/mixed-layouts.html">SwiftUI</a></p>
 
 # Mixed layouts and waterfall grids
 
 Combine a horizontal shelf, eight resizable scenes and full-width book rows. Expand Walden Pond, then switch between **Waterfall** and **Aligned** to compare the gaps.
 
-<ComposedLibrary android />
+<ComposedLibrary framework="Compose" />
 
 ## Compare the same tiles
 

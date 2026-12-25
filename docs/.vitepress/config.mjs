@@ -34,6 +34,10 @@ export default defineConfig({
         { text: 'Collection & table views', link: '/ios/collection-table-views' },
         { text: 'Compositional layouts', link: '/ios/compositional-layouts' }
       ] },
+      { text: 'iOS · SwiftUI', items: [
+        { text: 'Grids & lists', link: '/ios/swiftui/grids-and-lists' },
+        { text: 'Mixed layouts & waterfall', link: '/ios/swiftui/mixed-layouts' }
+      ] },
       { text: 'Android · Compose', items: [
         { text: 'Grids & lists', link: '/android/grids-and-lists' },
         { text: 'Mixed layouts & waterfall', link: '/android/mixed-layouts' }

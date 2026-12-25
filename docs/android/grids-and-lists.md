@@ -2,13 +2,13 @@
 import ReadingList from '../.vitepress/theme/ReadingList.vue'
 </script>
 
-<p class="chapter">Android · Compose · 01 · <a href="/ios/collection-table-views.html">iOS version</a></p>
+<p class="chapter">Android · Compose · 01 · <a href="/ios/collection-table-views.html">UIKit</a> · <a href="/ios/swiftui/grids-and-lists.html">SwiftUI</a></p>
 
 # Grids and lists
 
 Switch between a two-column grid and a list. Select a book, reverse the order and see which values still identify the same book.
 
-<ReadingList android />
+<ReadingList framework="Compose" />
 
 ## Follow one book
 

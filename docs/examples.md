@@ -21,6 +21,12 @@ Six small JavaScript programs follow one reading list. Run a diagram in your bro
 
 [Compositional layouts](/ios/compositional-layouts) combines a horizontal shelf, a waterfall grid and a vertical list. Resize a tile and compare how collection views and tables place the next one.
 
+## Try SwiftUI
+
+[Grids and lists](/ios/swiftui/grids-and-lists) uses `List` and `LazyVGrid` to show how a selection survives a change in layout or order.
+
+[Mixed layouts and waterfall grids](/ios/swiftui/mixed-layouts) puts a horizontal shelf, a custom `Layout` and full-width rows in one scroll view. Expand a scene and compare its placement with an aligned grid.
+
 ## Try Jetpack Compose in Kotlin
 
 [Grids and lists](/android/grids-and-lists) follows one book through sorting and switching between a grid and a list.
