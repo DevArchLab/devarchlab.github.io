@@ -19,6 +19,8 @@ Six small JavaScript programs follow one reading list. Run a diagram in your bro
 
 [Collection and table views](/ios/collection-table-views) shows the same books in a compact grid and a list. Select a book, reverse the order and follow its index path.
 
+[Compositional layouts](/ios/compositional-layouts) combines a horizontal shelf, a waterfall grid and a vertical list. Resize a tile and compare how collection views and tables place the next one.
+
 ## Run a trace
 
 With Node.js 22 and a checkout of the [public repository](https://github.com/DevArchLab/devarchlab.github.io), run this command from the repository root. The examples use only built-in JavaScript features.

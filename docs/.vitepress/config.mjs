@@ -31,7 +31,8 @@ export default defineConfig({
         { text: 'Publish–subscribe', link: '/patterns/events' }
       ] },
       { text: 'iOS · UIKit', items: [
-        { text: 'Collection & table views', link: '/ios/collection-table-views' }
+        { text: 'Collection & table views', link: '/ios/collection-table-views' },
+        { text: 'Compositional layouts', link: '/ios/compositional-layouts' }
       ] }
     ],
     outline: { label: 'On this page', level: 2 },
