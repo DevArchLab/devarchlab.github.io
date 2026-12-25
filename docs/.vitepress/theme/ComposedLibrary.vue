@@ -4,7 +4,11 @@ import StoryAtlas from './StoryAtlas.vue'
 import BookCover from './BookCover.vue'
 import { books } from './books.js'
 
-const table = ref(false)
+const props = defineProps({ android: Boolean })
+const alternate = ref(false)
+const table = computed(() => !props.android && alternate.value)
+const aligned = computed(() => props.android && alternate.value)
+const gridName = computed(() => aligned.value ? 'LazyVerticalGrid' : 'LazyVerticalStaggeredGrid')
 const queue = ref([42, 40, 43])
 const queued = computed(() => queue.value.map(id => books.find(book => book.id === id)))
 const changed = ref(null)
@@ -24,15 +28,15 @@ function toggle(id) {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
         Mixed layouts
       </strong>
-      <div class="choices" role="group" aria-label="UIKit implementation">
-        <button :aria-pressed="!table" @click="table = false">Collection</button>
-        <button :aria-pressed="table" @click="table = true">Table</button>
+      <div class="choices" role="group" :aria-label="android ? 'Compose grid layout' : 'UIKit implementation'">
+        <button :aria-pressed="!alternate" @click="alternate = false">{{ android ? 'Waterfall' : 'Collection' }}</button>
+        <button :aria-pressed="alternate" @click="alternate = true">{{ android ? 'Aligned' : 'Table' }}</button>
       </div>
     </header>
     <div class="board">
       <div class="library">
         <div v-if="queue.length || !table" class="caption">
-          Up next · {{ queue.length }} <small>{{ table ? 'Table header' : 'Section 0' }}</small>
+          Up next · {{ queue.length }} <small>{{ android ? 'LazyRow' : table ? 'Table header' : 'Section 0' }}</small>
         </div>
         <div v-if="queue.length" class="rail" role="group" tabindex="0"
           :aria-label="'Up next: ' + queued.map(book => book.title).join(', ')" :key="queue[0]">
@@ -43,9 +47,13 @@ function toggle(id) {
         </div>
         <div v-else class="empty">{{ table ? 'Empty queue. Table header removed.' : 'Select a book below to start a queue.' }}</div>
         <template v-for="part in table ? ['list', 'atlas'] : ['atlas', 'list']" :key="part">
-          <StoryAtlas v-if="part === 'atlas'" :table="table" />
+          <StoryAtlas v-if="part === 'atlas'" :aligned="aligned"
+            :label="android ? gridName : (table ? 'Table footer' : 'Section 1') + ' · Waterfall'" />
           <div v-else class="catalog">
-            <div class="caption">All books <small>Section {{ table ? 0 : 2 }}</small></div>
+            <div class="caption">All books
+              <small v-if="android">{{ aligned ? 'maxLineSpan' : 'FullLine' }}</small>
+              <small v-else>Section {{ table ? 0 : 2 }}</small>
+            </div>
             <button v-for="book in books" :key="book.id" :aria-pressed="queue.includes(book.id)"
               @click="toggle(book.id)">
               <span>{{ book.title }}<small>{{ book.author }}</small></span>
@@ -56,7 +64,18 @@ function toggle(id) {
           </div>
         </template>
       </div>
-      <div class="inspect" aria-live="polite" aria-atomic="true">
+      <div v-if="android" class="inspect" aria-live="polite" aria-atomic="true">
+        <strong>{{ aligned ? 'Shared row heights' : 'Independent columns' }}</strong>
+        <div class="note">{{ aligned
+          ? 'The next row starts below the tallest tile in this row.'
+          : 'Each tile starts in the shortest column. The book rows span the full width below the tallest column.' }}</div>
+        <div class="label">Queue IDs in display order</div>
+        <div class="ids">
+          <span v-for="id in queue" :key="id" :class="{ updated: id === changed }">{{ id }}</span>
+          <span v-if="!queue.length">Empty</span>
+        </div>
+      </div>
+      <div v-else class="inspect" aria-live="polite" aria-atomic="true">
         <strong>{{ table ? 'Two snapshots' : 'One snapshot' }}</strong>
         <div class="note">{{ table
           ? 'The header collection owns the shelf. The table owns the rows and places the atlas in its footer.'
@@ -78,7 +97,11 @@ function toggle(id) {
       </div>
     </div>
     <div class="readout" role="status">
-      <template v-if="changed !== null">
+      <template v-if="android && changed !== null">
+        <span>book:{{ changed }}</span>
+        <div>{{ queue.includes(changed) ? 'Added to' : 'Removed from' }} the shelf. The row keeps its key.</div>
+      </template>
+      <template v-else-if="changed !== null">
         <span>{{ queue.includes(changed) ? 'Insert' : 'Delete' }} {{ table ? changed : 'card(' + changed + ')' }}</span>
         <div>Reconfigure {{ table ? 'row ' + changed : 'row(' + changed + ')' }} to update its checkmark.</div>
       </template>

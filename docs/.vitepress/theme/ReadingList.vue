@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import BookCover from './BookCover.vue'
 import { books } from './books.js'
 
+defineProps({ android: Boolean })
 const table = ref(false)
 const reversed = ref(false)
 const selected = ref(books[2])
@@ -12,7 +13,7 @@ const key = computed(() => table.value ? 'row' : 'item')
 </script>
 
 <template>
-  <section class="trace library" aria-label="Interactive UIKit reading list">
+  <section class="trace library" :aria-label="android ? 'Interactive Compose reading list' : 'Interactive UIKit reading list'">
     <header>
       <strong>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9zM15 5l4-1 3 15-4 1z"/></svg>
@@ -21,11 +22,11 @@ const key = computed(() => table.value ? 'row' : 'item')
       <div class="choices" role="group" aria-label="View type">
         <button :aria-pressed="!table" @click="table = false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
-          Collection
+          {{ android ? 'Grid' : 'Collection' }}
         </button>
         <button :aria-pressed="table" @click="table = true">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></svg>
-          Table
+          {{ android ? 'List' : 'Table' }}
         </button>
       </div>
     </header>
@@ -42,10 +43,19 @@ const key = computed(() => table.value ? 'row' : 'item')
       </div>
       <div class="inspector">
         <div aria-live="polite" aria-atomic="true">
-          <b>{{ table ? 'UITableView' : 'UICollectionView' }}</b>
+          <b v-if="android">{{ table ? 'LazyColumn' : 'LazyVerticalGrid' }}</b>
+          <b v-else>{{ table ? 'UITableView' : 'UICollectionView' }}</b>
           <div class="title">{{ selected.title }}</div>
           <div>{{ selected.author }}</div>
-          <dl>
+          <dl v-if="android">
+            <dt>index</dt><dd>{{ position }}</dd>
+            <dt>row</dt><dd>{{ table ? position : Math.floor(position / 2) }}</dd>
+            <template v-if="!table">
+              <dt>column</dt><dd>{{ position % 2 }}</dd>
+            </template>
+            <dt>item key</dt><dd>{{ selected.id }}</dd>
+          </dl>
+          <dl v-else>
             <dt>indexPath.section</dt><dd>0</dd>
             <dt>indexPath.{{ key }}</dt><dd>{{ position }}</dd>
             <dt>book.id</dt><dd>{{ selected.id }}</dd>
@@ -57,7 +67,11 @@ const key = computed(() => table.value ? 'row' : 'item')
         </button>
       </div>
     </div>
-    <div class="readout">
+    <div v-if="android" class="readout">
+      <span>onClick</span>
+      <div>selectedId = book.id → {{ selected.id }}</div>
+    </div>
+    <div v-else class="readout">
       <span>{{ table ? 'didSelectRowAt' : 'didSelectItemAt' }}</span>
       <div>books[indexPath.{{ key }}] → books[{{ position }}]</div>
     </div>

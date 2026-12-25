@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue'
 import { books } from './books.js'
 
-defineProps({ table: Boolean })
+const props = defineProps({ label: String, aligned: Boolean })
 const scenes = [
   { name: 'Arrakis', book: 40, ratio: 1.39, art: 'desert', colors: ['#eb7840', '#ffd090', '#fff1b5', '#cc4728', '#812634', '#351930'] },
   { name: 'Walden Pond', book: 41, ratio: .82, art: 'lake', colors: ['#65bcaa', '#ffefbd', '#fff5c0', '#39867c', '#135b5c', '#073838'] },
@@ -29,9 +29,11 @@ const layout = computed(() => {
   const gap = 10
   const w = (width.value - gap * (columns.value - 1)) / columns.value
   const bottoms = Array(columns.value).fill(0)
-  const tiles = scenes.map(scene => {
-    const col = bottoms.indexOf(Math.min(...bottoms))
-    const y = bottoms[col]
+  let rowTop = 0
+  const tiles = scenes.map((scene, index) => {
+    const col = props.aligned ? index % columns.value : bottoms.indexOf(Math.min(...bottoms))
+    if (props.aligned && col === 0) rowTop = Math.max(...bottoms)
+    const y = props.aligned ? rowTop : bottoms[col]
     const h = Math.round(Math.max(120, w) * scene.ratio) + (expanded.value === scene ? 84 : 0)
     bottoms[col] = y + h + gap
     return { scene, col, y, h, style: {
@@ -47,8 +49,8 @@ const active = computed(() => layout.value.tiles.find(tile => tile.scene === exp
   <div class="atlas">
     <div class="toolbar">
       <strong>Story atlas</strong>
-      <small>{{ table ? 'Table footer' : 'Section 1' }} · Waterfall</small>
-      <div class="choices" role="group" aria-label="Waterfall columns">
+      <small>{{ label }}</small>
+      <div class="choices" role="group" aria-label="Atlas columns">
         <button v-for="n in [2, 3]" :key="n" :aria-pressed="columns === n"
           :aria-label="n + ' columns'" @click="override = n">
           <svg viewBox="0 0 20 16" aria-hidden="true">
@@ -106,6 +108,7 @@ const active = computed(() => layout.value.tiles.find(tile => tile.scene === exp
     </div>
     <div class="hint" role="status">
       <template v-if="active">{{ active.scene.name }} · Column {{ active.col + 1 }} · y = {{ active.y }} px · height = {{ active.h }} px</template>
+      <template v-else-if="aligned">Tap a scene to make it taller. Compare the next row’s starting height.</template>
       <template v-else>Tap a scene to make it taller. Watch which column fills next.</template>
     </div>
   </div>

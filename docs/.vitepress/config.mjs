@@ -33,6 +33,10 @@ export default defineConfig({
       { text: 'iOS · UIKit', items: [
         { text: 'Collection & table views', link: '/ios/collection-table-views' },
         { text: 'Compositional layouts', link: '/ios/compositional-layouts' }
+      ] },
+      { text: 'Android · Compose', items: [
+        { text: 'Grids & lists', link: '/android/grids-and-lists' },
+        { text: 'Mixed layouts & waterfall', link: '/android/mixed-layouts' }
       ] }
     ],
     outline: { label: 'On this page', level: 2 },

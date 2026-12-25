@@ -50,6 +50,7 @@
   letter-spacing: 1.4px;
   margin: 0 0 12px;
 }
+.vp-doc .chapter a { white-space: nowrap; text-transform: none; letter-spacing: 0 }
 .trace {
   background: var(--vp-c-bg);
   border: 1px solid var(--vp-c-divider);

@@ -2,7 +2,7 @@
 import ComposedLibrary from '../.vitepress/theme/ComposedLibrary.vue'
 </script>
 
-<p class="chapter">iOS · UIKit · 02</p>
+<p class="chapter">iOS · UIKit · 02 · <a href="/android/mixed-layouts.html">Android version</a></p>
 
 # Compositional layouts
 

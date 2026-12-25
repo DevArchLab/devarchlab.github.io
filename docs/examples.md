@@ -21,6 +21,12 @@ Six small JavaScript programs follow one reading list. Run a diagram in your bro
 
 [Compositional layouts](/ios/compositional-layouts) combines a horizontal shelf, a waterfall grid and a vertical list. Resize a tile and compare how collection views and tables place the next one.
 
+## Try Jetpack Compose in Kotlin
+
+[Grids and lists](/android/grids-and-lists) follows one book through sorting and switching between a grid and a list.
+
+[Mixed layouts and waterfall grids](/android/mixed-layouts) combines a horizontal shelf, resizable tiles and full-width rows. Compare a staggered grid with an aligned grid using the same data.
+
 ## Run a trace
 
 With Node.js 22 and a checkout of the [public repository](https://github.com/DevArchLab/devarchlab.github.io), run this command from the repository root. The examples use only built-in JavaScript features.
