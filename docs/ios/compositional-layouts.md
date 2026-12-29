@@ -2,9 +2,9 @@
 import ComposedLibrary from '../.vitepress/theme/ComposedLibrary.vue'
 </script>
 
-<p class="chapter">iOS · UIKit · 02 · <a href="/ios/swiftui/mixed-layouts.html">SwiftUI</a> · <a href="/android/mixed-layouts.html">Android</a> · <a href="/web/compositional-layouts.html">H5</a> · <a href="/web/vue/compositional-layouts.html">Vue 3</a></p>
+<TechnologyNav />
 
-# Compositional layouts
+# UIKit compositional layouts
 
 Combine a horizontal shelf, a waterfall grid and a vertical list. Tap a landscape to make it taller, then switch between two and three columns.
 

@@ -29,28 +29,16 @@
   color: var(--vp-c-text-2);
   margin-bottom: 4px;
 }
-.VPSidebarItem.level-1 .item {
-  padding: 2px 12px;
-  margin: 2px -12px;
-  border-radius: 7px;
-}
-.VPSidebarItem.level-1 .item:hover { background: var(--vp-c-default-soft) }
-.VPSidebarItem.level-1.is-active .item { background: var(--vp-c-brand-soft) }
-.VPSidebarItem.level-1.is-active .text { font-weight: 620 }
+.VPSidebarItem.level-1 > .item .text { font-weight: 650 }
+.VPSidebarItem.level-1 > .items { margin-top: 4px }
+.VPSidebarItem.level-2 .link { padding: 3px 9px; margin: 2px -9px; border-radius: 7px }
+.VPSidebarItem.level-2 .link:hover { background: var(--vp-c-default-soft) }
+.VPSidebarItem.level-2.is-active .link { background: var(--vp-c-brand-soft) }
+.VPSidebarItem.level-2.is-active .text { font-weight: 620 }
 .VPDoc .content-container { max-width: 780px }
 .vp-doc h1 { font-size: clamp(32px,3vw,42px); line-height: 1.18; letter-spacing: -.045em }
 .vp-doc h1 + p { color: var(--vp-c-text-2); font-size: 18px; line-height: 1.65; margin: 14px 0 26px }
 .vp-doc h2 { letter-spacing: -.025em; margin-top: 38px }
-.vp-doc .chapter {
-  color: var(--vp-c-brand-1);
-  font-size: 12px;
-  font-weight: 650;
-  line-height: 20px;
-  text-transform: uppercase;
-  letter-spacing: 1.4px;
-  margin: 0 0 12px;
-}
-.vp-doc .chapter a { white-space: nowrap; text-transform: none; letter-spacing: 0 }
 .trace {
   background: var(--vp-c-bg);
   border: 1px solid var(--vp-c-divider);

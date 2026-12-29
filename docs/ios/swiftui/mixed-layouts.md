@@ -2,7 +2,7 @@
 import ComposedLibrary from '../../.vitepress/theme/ComposedLibrary.vue'
 </script>
 
-<p class="chapter">iOS · SwiftUI · 02 · <a href="/ios/compositional-layouts.html">UIKit</a> · <a href="/android/mixed-layouts.html">Android</a> · <a href="/web/compositional-layouts.html">H5</a> · <a href="/web/vue/compositional-layouts.html">Vue 3</a></p>
+<TechnologyNav />
 
 # SwiftUI mixed layouts
 

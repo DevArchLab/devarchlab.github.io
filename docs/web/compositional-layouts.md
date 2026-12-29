@@ -2,9 +2,9 @@
 import H5Demo from '../.vitepress/theme/H5Demo.vue'
 </script>
 
-<p class="chapter">Web · H5 · 02 · <a href="/ios/compositional-layouts.html">UIKit</a> · <a href="/ios/swiftui/mixed-layouts.html">SwiftUI</a> · <a href="/android/mixed-layouts.html">Android</a> · <a href="/web/vue/compositional-layouts.html">Vue 3</a></p>
+<TechnologyNav />
 
-# Compositional layouts
+# H5 compositional layouts
 
 Combine a sideways shelf, a waterfall of eight landscapes and full-width book rows. Expand **Walden Pond**, then switch to **Aligned** to see how CSS Grid handles the same tile heights.
 

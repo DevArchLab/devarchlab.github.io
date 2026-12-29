@@ -3,7 +3,7 @@ import VueLibrary from '../../.vitepress/theme/VueLibrary.vue'
 import VueSources from '../../.vitepress/theme/VueSources.vue'
 </script>
 
-<p class="chapter">Web · Vue 3 · 01 · <a href="/ios/collection-table-views.html">UIKit</a> · <a href="/ios/swiftui/grids-and-lists.html">SwiftUI</a> · <a href="/android/grids-and-lists.html">Android</a> · <a href="/web/collection-table-views.html">H5</a></p>
+<TechnologyNav />
 
 # Vue 3 collection and table views
 

@@ -2,9 +2,9 @@
 import H5Demo from '../.vitepress/theme/H5Demo.vue'
 </script>
 
-<p class="chapter">Web · H5 · 01 · <a href="/ios/collection-table-views.html">UIKit</a> · <a href="/ios/swiftui/grids-and-lists.html">SwiftUI</a> · <a href="/android/grids-and-lists.html">Android</a> · <a href="/web/vue/collection-table-views.html">Vue 3</a></p>
+<TechnologyNav />
 
-# Collection and table views
+# H5 collection and table views
 
 Pick a cover, switch to **Table** and reverse the order. Follow the same book through a CSS grid and a native HTML table.
 

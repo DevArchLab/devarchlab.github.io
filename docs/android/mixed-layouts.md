@@ -2,9 +2,9 @@
 import ComposedLibrary from '../.vitepress/theme/ComposedLibrary.vue'
 </script>
 
-<p class="chapter">Android · Compose · 02 · <a href="/ios/compositional-layouts.html">UIKit</a> · <a href="/ios/swiftui/mixed-layouts.html">SwiftUI</a> · <a href="/web/compositional-layouts.html">H5</a> · <a href="/web/vue/compositional-layouts.html">Vue 3</a></p>
+<TechnologyNav />
 
-# Mixed layouts and waterfall grids
+# Jetpack Compose mixed layouts and waterfall grids
 
 Combine a horizontal shelf, eight resizable scenes and full-width book rows. Expand Walden Pond, then switch between **Waterfall** and **Aligned** to compare the gaps.
 

@@ -2,9 +2,9 @@
 import ReadingList from '../.vitepress/theme/ReadingList.vue'
 </script>
 
-<p class="chapter">iOS · UIKit · 01 · <a href="/ios/swiftui/grids-and-lists.html">SwiftUI</a> · <a href="/android/grids-and-lists.html">Android</a> · <a href="/web/collection-table-views.html">H5</a> · <a href="/web/vue/collection-table-views.html">Vue 3</a></p>
+<TechnologyNav />
 
-# Collection and table views
+# UIKit collection and table views
 
 Browse covers in a compact grid or scan titles in a list. Tap a book, switch layouts and watch its index path.
 
