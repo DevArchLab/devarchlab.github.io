@@ -39,6 +39,12 @@ Six small JavaScript programs follow one reading list. Run a diagram in your bro
 
 [Compositional layouts](/web/compositional-layouts) combines a scrolling shelf, a waterfall and full-width rows. Compare JavaScript placement with CSS Grid, then download both demos as one offline HTML file.
 
+## Try Vue 3 with TypeScript
+
+[Collection and table views](/web/vue/collection-table-views) uses a typed selection and keyed rows. Follow the same book through a grid, a table and a change of order.
+
+[Compositional layouts](/web/vue/compositional-layouts) uses a computed waterfall layout, a horizontal shelf and full-width rows. See how a change in one tile moves the next landscape.
+
 ## Run a trace
 
 With Node.js 22 and a checkout of the [public repository](https://github.com/DevArchLab/devarchlab.github.io), run this command from the repository root. The examples use only built-in JavaScript features.

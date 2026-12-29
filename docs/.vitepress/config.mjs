@@ -45,6 +45,10 @@ export default defineConfig({
       { text: 'Web · H5', items: [
         { text: 'Collection & table views', link: '/web/collection-table-views' },
         { text: 'Compositional layouts & waterfall', link: '/web/compositional-layouts' }
+      ] },
+      { text: 'Web · Vue 3 + TypeScript', items: [
+        { text: 'Collection & table views', link: '/web/vue/collection-table-views' },
+        { text: 'Compositional layouts & waterfall', link: '/web/vue/compositional-layouts' }
       ] }
     ],
     outline: { label: 'On this page', level: 2 },

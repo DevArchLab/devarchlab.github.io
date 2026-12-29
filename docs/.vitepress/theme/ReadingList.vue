@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import BookCover from './BookCover.vue'
-import { books } from './books.js'
+import { books } from './books'
 
 const props = defineProps({ framework: { type: String, default: 'UIKit' } })
 const declarative = computed(() => props.framework !== 'UIKit')

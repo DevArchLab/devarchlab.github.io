@@ -2,7 +2,7 @@
 import ReadingList from '../../.vitepress/theme/ReadingList.vue'
 </script>
 
-<p class="chapter">iOS · SwiftUI · 01 · <a href="/ios/collection-table-views.html">UIKit</a> · <a href="/android/grids-and-lists.html">Android</a> · <a href="/web/collection-table-views.html">H5</a></p>
+<p class="chapter">iOS · SwiftUI · 01 · <a href="/ios/collection-table-views.html">UIKit</a> · <a href="/android/grids-and-lists.html">Android</a> · <a href="/web/collection-table-views.html">H5</a> · <a href="/web/vue/collection-table-views.html">Vue 3</a></p>
 
 # SwiftUI grids and lists
 

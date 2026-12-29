@@ -1,8 +1,8 @@
-<script setup>
+<script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue'
-import { books } from './books.js'
+import { books } from './books'
 
-const props = defineProps({ label: String, aligned: Boolean })
+const props = defineProps<{ label: string; aligned: boolean }>()
 const scenes = [
   { name: 'Arrakis', book: 40, ratio: 1.39, art: 'desert', colors: ['#eb7840', '#ffd090', '#fff1b5', '#cc4728', '#812634', '#351930'] },
   { name: 'Walden Pond', book: 41, ratio: .82, art: 'lake', colors: ['#65bcaa', '#ffefbd', '#fff5c0', '#39867c', '#135b5c', '#073838'] },
@@ -13,22 +13,28 @@ const scenes = [
   { name: 'The Moors', book: 43, ratio: .94, art: 'forest', colors: ['#d86449', '#ffcf8b', '#ffebb5', '#ad4d47', '#722f41', '#3d1c34'] },
   { name: 'Aegean Sea', book: 42, ratio: 1.32, art: 'sea', colors: ['#349ba1', '#c1eadd', '#fff0b5', '#228692', '#0b5967', '#0a3147'] }
 ]
-const grid = ref(null)
+type Scene = typeof scenes[number]
+
+// #region resize
+const grid = ref<HTMLDivElement | null>(null)
 const width = ref(600)
-const override = ref(null)
+const override = ref<number | null>(null)
 const columns = computed(() => override.value ?? (width.value < 480 ? 2 : 3))
-const expanded = shallowRef(null)
-let observer
+let observer: ResizeObserver | undefined
 onMounted(() => {
+  if (!grid.value) return
   observer = new ResizeObserver(([entry]) => { width.value = entry.contentRect.width })
   observer.observe(grid.value)
 })
 onUnmounted(() => observer?.disconnect())
+// #endregion resize
 
+// #region layout
+const expanded = shallowRef<Scene | null>(null)
 const layout = computed(() => {
   const gap = 10
   const w = (width.value - gap * (columns.value - 1)) / columns.value
-  const bottoms = Array(columns.value).fill(0)
+  const bottoms = Array<number>(columns.value).fill(0)
   let rowTop = 0
   const tiles = scenes.map((scene, index) => {
     const col = props.aligned ? index % columns.value : bottoms.indexOf(Math.min(...bottoms))
@@ -42,6 +48,7 @@ const layout = computed(() => {
   })
   return { tiles, height: Math.max(...bottoms) - gap }
 })
+// #endregion layout
 const active = computed(() => layout.value.tiles.find(tile => tile.scene === expanded.value))
 </script>
 
@@ -59,10 +66,11 @@ const active = computed(() => layout.value.tiles.find(tile => tile.scene === exp
         </button>
       </div>
     </div>
+    <slot :tiles="layout.tiles" />
     <div ref="grid" class="waterfall" :style="{ height: layout.height + 'px' }">
       <button v-for="{scene, style} in layout.tiles" :key="scene.name"
         :style="style" :aria-pressed="expanded === scene"
-        :aria-label="scene.name + ', ' + books.find(book => book.id === scene.book).title"
+        :aria-label="scene.name + ', ' + books.find(book => book.id === scene.book)?.title"
         @click="expanded = expanded === scene ? null : scene">
         <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>

@@ -1,5 +1,5 @@
-<script setup>
-defineProps({ id: { type: Number, required: true } })
+<script setup lang="ts">
+defineProps<{ id: number }>()
 </script>
 
 <template>

@@ -2,7 +2,7 @@
 import H5Demo from '../.vitepress/theme/H5Demo.vue'
 </script>
 
-<p class="chapter">Web · H5 · 02 · <a href="/ios/compositional-layouts.html">UIKit</a> · <a href="/ios/swiftui/mixed-layouts.html">SwiftUI</a> · <a href="/android/mixed-layouts.html">Android</a></p>
+<p class="chapter">Web · H5 · 02 · <a href="/ios/compositional-layouts.html">UIKit</a> · <a href="/ios/swiftui/mixed-layouts.html">SwiftUI</a> · <a href="/android/mixed-layouts.html">Android</a> · <a href="/web/vue/compositional-layouts.html">Vue 3</a></p>
 
 # Compositional layouts
 

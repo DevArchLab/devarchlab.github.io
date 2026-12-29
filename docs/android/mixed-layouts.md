@@ -2,7 +2,7 @@
 import ComposedLibrary from '../.vitepress/theme/ComposedLibrary.vue'
 </script>
 
-<p class="chapter">Android · Compose · 02 · <a href="/ios/compositional-layouts.html">UIKit</a> · <a href="/ios/swiftui/mixed-layouts.html">SwiftUI</a> · <a href="/web/compositional-layouts.html">H5</a></p>
+<p class="chapter">Android · Compose · 02 · <a href="/ios/compositional-layouts.html">UIKit</a> · <a href="/ios/swiftui/mixed-layouts.html">SwiftUI</a> · <a href="/web/compositional-layouts.html">H5</a> · <a href="/web/vue/compositional-layouts.html">Vue 3</a></p>
 
 # Mixed layouts and waterfall grids
 
