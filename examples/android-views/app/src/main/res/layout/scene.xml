@@ -1,0 +1,9 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+    <devarchlab.views.SceneTile
+        android:id="@+id/tile"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_margin="5dp" android:padding="10dp"
+        android:gravity="bottom|start" android:focusable="true"
+        android:textStyle="bold" android:textSize="16sp" android:textColor="#FFFFFF" />
+</FrameLayout>

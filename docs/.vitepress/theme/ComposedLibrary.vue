@@ -5,14 +5,16 @@ import BookCover from './BookCover.vue'
 import { books } from './books'
 
 const props = defineProps({ framework: { type: String, default: 'UIKit' } })
-const declarative = computed(() => props.framework !== 'UIKit')
+const compareGrids = computed(() => props.framework !== 'UIKit')
+const recycler = computed(() => props.framework === 'RecyclerView')
 const swiftUI = computed(() => props.framework === 'SwiftUI')
 const alternate = ref(false)
-const table = computed(() => !declarative.value && alternate.value)
-const aligned = computed(() => declarative.value && alternate.value)
+const table = computed(() => !compareGrids.value && alternate.value)
+const aligned = computed(() => compareGrids.value && alternate.value)
 const gridName = computed(() => {
+  if (recycler.value) return aligned.value ? 'GridLayoutManager' : 'StaggeredGridLayoutManager'
   if (swiftUI.value) return aligned.value ? 'LazyVGrid' : 'WaterfallLayout'
-  if (declarative.value) return aligned.value ? 'LazyVerticalGrid' : 'LazyVerticalStaggeredGrid'
+  if (compareGrids.value) return aligned.value ? 'LazyVerticalGrid' : 'LazyVerticalStaggeredGrid'
   return (table.value ? 'Table footer' : 'Section 1') + ' · Waterfall'
 })
 const queue = ref([42, 40, 43])
@@ -34,16 +36,17 @@ function toggle(id) {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
         Mixed layouts
       </strong>
-      <div class="choices" role="group" :aria-label="declarative ? framework + ' grid layout' : 'UIKit implementation'">
-        <button :aria-pressed="!alternate" @click="alternate = false">{{ declarative ? 'Waterfall' : 'Collection' }}</button>
-        <button :aria-pressed="alternate" @click="alternate = true">{{ declarative ? 'Aligned' : 'Table' }}</button>
+      <div class="choices" role="group" :aria-label="compareGrids ? framework + ' grid layout' : 'UIKit implementation'">
+        <button :aria-pressed="!alternate" @click="alternate = false">{{ compareGrids ? 'Waterfall' : 'Collection' }}</button>
+        <button :aria-pressed="alternate" @click="alternate = true">{{ compareGrids ? 'Aligned' : 'Table' }}</button>
       </div>
     </header>
     <div class="board">
       <div class="library">
         <div v-if="queue.length || !table" class="caption">
           Up next · {{ queue.length }}
-          <small v-if="declarative">{{ swiftUI ? 'LazyHStack' : 'LazyRow' }}</small>
+          <small v-if="recycler">LinearLayoutManager</small>
+          <small v-else-if="compareGrids">{{ swiftUI ? 'LazyHStack' : 'LazyRow' }}</small>
           <small v-else>{{ table ? 'Table header' : 'Section 0' }}</small>
         </div>
         <div v-if="queue.length" class="rail" role="group" tabindex="0"
@@ -58,8 +61,9 @@ function toggle(id) {
           <StoryAtlas v-if="part === 'atlas'" :aligned="aligned" :label="gridName" />
           <div v-else class="catalog">
             <div class="caption">All books
-              <small v-if="swiftUI">LazyVStack</small>
-              <small v-else-if="declarative">{{ aligned ? 'maxLineSpan' : 'FullLine' }}</small>
+              <small v-if="recycler">{{ aligned ? 'SpanSizeLookup' : 'setFullSpan(true)' }}</small>
+              <small v-else-if="swiftUI">LazyVStack</small>
+              <small v-else-if="compareGrids">{{ aligned ? 'maxLineSpan' : 'FullLine' }}</small>
               <small v-else>Section {{ table ? 0 : 2 }}</small>
             </div>
             <button v-for="book in books" :key="book.id" :aria-pressed="queue.includes(book.id)"
@@ -72,7 +76,7 @@ function toggle(id) {
           </div>
         </template>
       </div>
-      <div v-if="declarative" class="inspect" aria-live="polite" aria-atomic="true">
+      <div v-if="compareGrids" class="inspect" aria-live="polite" aria-atomic="true">
         <strong>{{ aligned ? 'Shared row heights' : 'Independent columns' }}</strong>
         <div class="note">{{ aligned
           ? 'The next row starts below the tallest tile in this row.'
@@ -105,9 +109,9 @@ function toggle(id) {
       </div>
     </div>
     <div class="readout" role="status">
-      <template v-if="declarative && changed !== null">
-        <span>{{ swiftUI ? 'book.id = ' : 'book:' }}{{ changed }}</span>
-        <div>{{ queue.includes(changed) ? 'Added to' : 'Removed from' }} the shelf. The row keeps its {{ swiftUI ? 'ID' : 'key' }}.</div>
+      <template v-if="compareGrids && changed !== null">
+        <span>{{ framework === 'Compose' ? 'book:' : 'book.id = ' }}{{ changed }}</span>
+        <div>{{ queue.includes(changed) ? 'Added to' : 'Removed from' }} the shelf. The row keeps its {{ framework === 'Compose' ? 'key' : 'ID' }}.</div>
       </template>
       <template v-else-if="changed !== null">
         <span>{{ queue.includes(changed) ? 'Insert' : 'Delete' }} {{ table ? changed : 'card(' + changed + ')' }}</span>

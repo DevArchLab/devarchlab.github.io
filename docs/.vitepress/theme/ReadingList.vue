@@ -4,7 +4,7 @@ import BookCover from './BookCover.vue'
 import { books } from './books'
 
 const props = defineProps({ framework: { type: String, default: 'UIKit' } })
-const declarative = computed(() => props.framework !== 'UIKit')
+const gridAndList = computed(() => props.framework !== 'UIKit')
 const table = ref(false)
 const reversed = ref(false)
 const selected = ref(books[2])
@@ -13,6 +13,7 @@ const position = computed(() => shelf.value.findIndex(book => book.id === select
 const views = {
   UIKit: ['UICollectionView', 'UITableView'],
   SwiftUI: ['LazyVGrid', 'List'],
+  RecyclerView: ['GridLayoutManager', 'LinearLayoutManager'],
   Compose: ['LazyVerticalGrid', 'LazyColumn']
 }
 const key = computed(() => table.value ? 'row' : 'item')
@@ -28,11 +29,11 @@ const key = computed(() => table.value ? 'row' : 'item')
       <div class="choices" role="group" aria-label="View type">
         <button :aria-pressed="!table" @click="table = false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
-          {{ declarative ? 'Grid' : 'Collection' }}
+          {{ gridAndList ? 'Grid' : 'Collection' }}
         </button>
         <button :aria-pressed="table" @click="table = true">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></svg>
-          {{ declarative ? 'List' : 'Table' }}
+          {{ gridAndList ? 'List' : 'Table' }}
         </button>
       </div>
     </header>
@@ -52,13 +53,13 @@ const key = computed(() => table.value ? 'row' : 'item')
           <b>{{ views[framework][table ? 1 : 0] }}</b>
           <div class="title">{{ selected.title }}</div>
           <div>{{ selected.author }}</div>
-          <dl v-if="declarative">
-            <dt>index</dt><dd>{{ position }}</dd>
+          <dl v-if="gridAndList">
+            <dt>{{ framework === 'RecyclerView' ? 'position' : 'index' }}</dt><dd>{{ position }}</dd>
             <dt>row</dt><dd>{{ table ? position : Math.floor(position / 2) }}</dd>
             <template v-if="!table">
               <dt>column</dt><dd>{{ position % 2 }}</dd>
             </template>
-            <dt>{{ framework === 'SwiftUI' ? 'book.id' : 'item key' }}</dt><dd>{{ selected.id }}</dd>
+            <dt>{{ framework === 'Compose' ? 'item key' : 'book.id' }}</dt><dd>{{ selected.id }}</dd>
           </dl>
           <dl v-else>
             <dt>indexPath.section</dt><dd>0</dd>
@@ -72,7 +73,7 @@ const key = computed(() => table.value ? 'row' : 'item')
         </button>
       </div>
     </div>
-    <div v-if="declarative" class="readout">
+    <div v-if="gridAndList" class="readout">
       <span v-if="framework === 'SwiftUI'">Button</span>
       <span v-else>onClick</span>
       <div>{{ framework === 'SwiftUI' ? 'selectedID' : 'selectedId' }} = book.id → {{ selected.id }}</div>

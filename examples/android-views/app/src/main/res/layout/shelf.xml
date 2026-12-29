@@ -1,0 +1,12 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="5dp">
+    <TextView android:id="@+id/heading" android:textStyle="bold"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rail" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:saveEnabled="false" />
+    <TextView android:text="@string/atlas" android:textStyle="bold"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingTop="12dp" />
+</LinearLayout>

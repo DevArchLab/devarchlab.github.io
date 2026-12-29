@@ -18,7 +18,7 @@ const choices = computed(() => {
 </script>
 
 <template>
-  <nav class="technology" :class="{ compact: choices.length > 5 }" aria-label="Implementation">
+  <nav class="technology" :class="{ compact: choices.length > 6 }" aria-label="Implementation">
     <a v-for="item in choices" :key="item.base" :href="item.link + '.html'"
       :aria-current="item.link === path ? 'page' : undefined"
       :title="item.platform + ' · ' + item.name + ' · ' + item.language">
@@ -73,7 +73,7 @@ const choices = computed(() => {
 .technology :focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px }
 .compact a { display: none }
 .compact select { display: block }
-@container (max-width: 540px) {
+@container (max-width: 600px) {
   .technology a { display: none }
   .technology select { display: block }
 }

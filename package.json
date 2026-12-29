@@ -3,6 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "sample:android": "cd examples/android-views && zip -q -X -r -FS ../../docs/public/AndroidViews.zip settings.gradle gradle.properties app/build.gradle app/src/main -i '*.gradle' '*.properties' '*.java' '*.xml'",
+    "predev": "npm run sample:android",
+    "prebuild": "npm run sample:android",
     "dev": "vitepress dev docs",
     "build": "vitepress build docs",
     "preview": "vitepress preview docs",

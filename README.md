@@ -8,6 +8,8 @@ The site builds from `docs/`. Retired lessons are preserved in `docs-archive/` o
 
 Use Node.js 22. Run `npm test` for the dependency-free scenario tests. To develop the site, run `npm ci` and `npm run dev`. Use `npm run build` followed by `npm run preview` for a production preview.
 
+Both `dev` and `build` use the `zip` command to package the Java and XML sample from `examples/android-views/`. After editing the sample with the dev server running, run `npm run sample:android` to refresh the download.
+
 ## Add an implementation
 
 1. Create the lesson pages under a new directory in `docs/`. Include `<TechnologyNav />` above the title.

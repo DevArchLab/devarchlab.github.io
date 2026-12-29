@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Reading library</string>
+    <string name="reading">Books</string>
+    <string name="mixed">Mixed layouts</string>
+    <string name="list">Show list</string>
+    <string name="grid">Show grid</string>
+    <string name="reverse">Reverse order</string>
+    <string name="waterfall">Waterfall</string>
+    <string name="aligned">Aligned</string>
+    <string name="columns">%1$d columns</string>
+    <string name="selection">%1$s · Index %2$d · ID %3$d</string>
+    <string name="up_next">Up next · %1$d</string>
+    <string name="empty">Select a book below to start a queue.</string>
+    <string name="atlas">Story atlas</string>
+    <string name="book">%1$s\n%2$s</string>
+    <string name="expand">Expand %1$s</string>
+    <string name="collapse">Collapse %1$s</string>
+</resources>

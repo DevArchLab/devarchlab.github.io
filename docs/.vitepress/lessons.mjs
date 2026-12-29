@@ -10,6 +10,7 @@ const mixed = { collection: 'grids-and-lists', composition: 'mixed-layouts' }
 export const implementations = [
   { base: '/ios/', platform: 'iOS', name: 'UIKit', language: 'Swift', pages: standard },
   { base: '/ios/swiftui/', platform: 'iOS', name: 'SwiftUI', language: 'Swift', pages: mixed },
+  { base: '/android/views/', platform: 'Android', name: 'Android Views', language: 'Java + XML', pages: standard },
   { base: '/android/', platform: 'Android', name: 'Jetpack Compose', language: 'Kotlin', pages: mixed },
   { base: '/web/', platform: 'Web', name: 'H5', language: 'JavaScript', pages: standard },
   { base: '/web/vue/', platform: 'Web', name: 'Vue 3', language: 'TypeScript', pages: standard }
