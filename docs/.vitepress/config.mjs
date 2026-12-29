@@ -41,6 +41,10 @@ export default defineConfig({
       { text: 'Android · Compose', items: [
         { text: 'Grids & lists', link: '/android/grids-and-lists' },
         { text: 'Mixed layouts & waterfall', link: '/android/mixed-layouts' }
+      ] },
+      { text: 'Web · H5', items: [
+        { text: 'Collection & table views', link: '/web/collection-table-views' },
+        { text: 'Compositional layouts & waterfall', link: '/web/compositional-layouts' }
       ] }
     ],
     outline: { label: 'On this page', level: 2 },

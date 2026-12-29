@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collections, tables and waterfall layouts · DevArchLab</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: #fff; --ink: #192134; --muted: #515d72; --accent: #5543cf;
+    --soft: #f6f7fb; --line: #e3e7ef; --selected: #eeebff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #1b1b1f; --ink: #f1f3fd; --muted: #b5bed0; --accent: #b8afff;
+      --soft: #242530; --line: #393b4a; --selected: #373055;
+    }
+  }
+  * { box-sizing: border-box }
+  [hidden] { display: none !important }
+  body { max-width: 780px; margin: auto; font: 14px/1.45 system-ui, sans-serif; color: var(--ink) }
+  main { display: grid; gap: 24px; padding: 16px }
+  main.embedded { padding: 0 }
+  section { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 16px }
+  header, .bar, footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px }
+  header, footer { padding: 12px clamp(10px, 3vw, 20px) }
+  header { border-bottom: 1px solid var(--line) }
+  footer { border-top: 1px solid var(--line); font-size: 13px }
+  h2, h3 { margin: 0; font-size: 15px }
+  small { display: block; font-size: 12px; font-weight: 400; color: var(--muted) }
+  code, output { font: 600 13px/1.5 ui-monospace, monospace; color: var(--accent) }
+  button { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; border-radius: 7px }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+  button:hover { color: var(--accent) }
+  .switch { display: flex; gap: 2px; background: var(--soft); border-radius: 10px; padding: 3px }
+  .switch button { font-size: 13px; color: var(--muted); padding: 7px 12px }
+  .switch button[aria-pressed=true] { color: var(--accent); background: var(--paper); box-shadow: 0 1px 4px #14154625 }
+  .panel { padding: clamp(10px, 3vw, 22px) }
+  #reading { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(160px, 1fr); gap: 6%; align-items: center; background: var(--soft) }
+  /* #region grid */
+  #covers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  table { width: 100%; border-collapse: collapse; text-align: left }
+  th, td { padding: 8px; border-bottom: 1px solid var(--line) }
+  /* #endregion grid */
+  #covers, table { background: var(--paper); border-radius: 12px }
+  #covers { padding: 14px; justify-items: center }
+  #covers button { width: min(100%, 108px); padding: 6px; position: relative }
+  #covers button:hover, #covers [aria-pressed=true], tr:has([aria-pressed=true]) { background: var(--selected) }
+  #covers [aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--accent) }
+  #covers [aria-pressed=true]::after, #catalog button::after {
+    content: '✓'; position: absolute; top: -6px; right: -6px; width: 22px; line-height: 22px;
+    color: white; background: #614ee1; border-radius: 50%; border: 2px solid var(--paper);
+  }
+  .cover {
+    display: block; position: relative; aspect-ratio: 9/13; container-type: inline-size;
+    border-radius: 2px 6px 6px 2px; box-shadow: 0 3px 6px #17224130; overflow: hidden;
+  }
+  .cover b { position: absolute; inset: 10% 5% auto; font: bold 20cqw/1 Georgia, serif; text-align: center; color: #20182b }
+  .cover::after { content: ''; position: absolute; inset: 0 auto 0 4%; border-left: 2px solid #0002 }
+  th { font-size: 12px; color: var(--muted) }
+  td { font-size: 13px }
+  td button { width: 100%; min-height: 44px; text-align: left }
+  td [aria-pressed=true] { color: var(--accent); text-decoration: underline }
+  #selection strong { display: block; font-size: 22px; letter-spacing: -.04em; margin-top: 8px }
+  #reverse { border: 1px solid var(--line); padding: 10px 14px; background: var(--paper); color: var(--accent) }
+  dl { display: grid; grid-template-columns: 1fr auto; font: 13px ui-monospace, monospace; gap: 12px; padding-block: 16px; border-block: 1px solid var(--line) }
+  dd { margin: 0; text-align: right; color: var(--accent); font-weight: 700 }
+
+  /* #region shelf */
+  #shelf {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  #shelf li { flex: 0 0 185px; scroll-snap-align: start }
+  /* #endregion shelf */
+  #shelf { list-style: none; padding: 4px 0 10px; margin: 6px 0; scrollbar-width: thin; scrollbar-color: var(--accent) transparent }
+  #shelf li { display: flex; align-items: center; gap: 12px; background: var(--soft); border-radius: 10px; padding: 10px; font-weight: 600 }
+  #shelf .cover { width: 42px; flex: none }
+  #empty { color: var(--muted) }
+  .bar { margin: 12px 0 8px }
+  #columns button { min-width: 40px }
+  #placement { display: block; margin-bottom: 10px; font-size: 12px }
+  /* #region atlas */
+  #atlas {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    gap: 10px;
+    align-items: start;
+    position: relative;
+  }
+  #atlas.waterfall { display: block }
+  #atlas.waterfall button { position: absolute }
+  /* #endregion atlas */
+  #atlas button { position: relative; overflow: hidden; color: white; border-radius: 12px; container-type: inline-size }
+  #atlas button::before {
+    content: '+'; position: absolute; z-index: 1; top: 7px; right: 7px; width: 24px;
+    background: #10163288; border-radius: 50%; font: 18px/24px system-ui;
+  }
+  #atlas [aria-pressed=true]::before { content: '−'; color: #192134; background: white }
+  #atlas button:hover { box-shadow: 0 0 0 2px var(--accent) }
+  #atlas span {
+    position: absolute; inset: auto 0 0; padding: 26px 7% 10px; text-align: left;
+    background: linear-gradient(transparent, #0d0924c9); font: bold clamp(12px, 12cqw, 24px)/1.1 Georgia, serif;
+    overflow-wrap: anywhere;
+  }
+  #catalog button {
+    width: 100%; padding: 10px 0; display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--line); border-radius: 0; text-align: left;
+  }
+  #catalog button::after { position: static; text-align: center }
+  #catalog [aria-pressed=false]::after { content: '+'; color: var(--muted); background: var(--soft); font-size: 18px }
+  .art { position: absolute; inset: 0; width: 100%; height: 100%; background: linear-gradient(var(--sky), var(--horizon) 68%) }
+  .cover .art { height: 128%; top: -1% }
+  .dune { --sky: #f4a152; --horizon: #ffe0a3; --mid: #dd6332; --near: #ab382e; --base: #4e2232 }
+  .pond { --sky: #85d9c6; --horizon: #fff0be; --mid: #419286; --near: #146760; --base: #093f40 }
+  .sea { --sky: #87b5f7; --horizon: #ffddac; --mid: #377ab7; --near: #175595; --base: #122d5f }
+  .moor { --sky: #ef9fb6; --horizon: #ffdcac; --mid: #ac5366; --near: #753850; --base: #371d3c }
+  .forest { --sky: #c0cb85; --horizon: #ffeaa7; --mid: #829454; --near: #485f40; --base: #152f2e }
+  .dusk { --sky: #6666c2; --horizon: #f6cbbc; --mid: #7a68a4; --near: #504681; --base: #292553 }
+  .autumn { --sky: #e87958; --horizon: #ffcd94; --mid: #ad4d47; --near: #722f41; --base: #421b33 }
+  .isles { --sky: #3da1ab; --horizon: #cfefdf; --mid: #228692; --near: #0b5967; --base: #0a3147 }
+  @media (max-width: 560px) {
+    #reading { grid-template-columns: minmax(0, 1fr); gap: 14px }
+    #covers { width: min(100%, 280px); margin: auto }
+    #selection strong { font-size: 19px; margin-top: 2px }
+    dl { margin: 10px 0; padding-block: 10px; gap: 8px }
+    .switch button { padding: 7px; font-size: 12px }
+    h2 { font-size: 13px }
+    td, th { padding: 6px }
+  }
+  @container (max-width: 86px) {
+    #atlas span { font-family: system-ui; letter-spacing: -.04em; padding-inline: 3px }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section id="collection" aria-label="Collection and table views">
+    <header>
+      <h2>Reading list</h2>
+      <div class="switch" role="group" aria-label="View">
+        <button id="gridMode" aria-pressed="true">Grid</button>
+        <button id="tableMode" aria-pressed="false">Table</button>
+      </div>
+    </header>
+    <div id="reading" class="panel">
+      <!-- #region containers -->
+      <div id="covers" role="group" aria-label="Book covers"></div>
+      <table hidden aria-label="Library">
+        <thead>
+          <tr><th scope="col">Title</th><th scope="col">Author</th><th scope="col">ID</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <!-- #endregion containers -->
+      <div>
+        <div id="selection" role="status">
+          <code id="mode"></code>
+          <strong id="title"></strong>
+          <small id="author"></small>
+          <dl>
+            <dt>index</dt><dd id="index"></dd>
+            <dt>row</dt><dd id="row"></dd>
+            <dt id="columnLabel">column</dt><dd id="column"></dd>
+            <dt>book.id</dt><dd id="bookId"></dd>
+          </dl>
+        </div>
+        <button id="reverse">Reverse order</button>
+      </div>
+    </div>
+    <footer>Selected book <output id="event"></output></footer>
+  </section>
+
+  <section id="composition" aria-label="Compositional layouts">
+    <header>
+      <h2>Mixed layouts</h2>
+      <div class="switch" role="group" aria-label="Atlas layout">
+        <button id="waterfall" aria-pressed="true">Waterfall</button>
+        <button id="aligned" aria-pressed="false">Aligned</button>
+      </div>
+    </header>
+    <div class="panel">
+      <h3>Up next · <span id="count"></span></h3>
+      <ul id="shelf" aria-label="Reading queue" tabindex="0"></ul>
+      <p id="empty" hidden>Select a book below to start a queue.</p>
+      <div class="bar">
+        <h3>Story atlas</h3>
+        <div class="switch" id="columns" role="group" aria-label="Columns">
+          <button aria-label="2 columns">2</button>
+          <button aria-label="3 columns">3</button>
+        </div>
+      </div>
+      <output id="placement"></output>
+      <div id="atlas" class="waterfall"></div>
+      <div class="bar"><h3>All books</h3><small>Toggle queue</small></div>
+      <div id="catalog"></div>
+    </div>
+    <footer>Queue IDs in display order <output id="ids"></output></footer>
+  </section>
+</main>
+
+<!-- Shared landscape artwork for the covers and atlas. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="desert">
+      <circle cx="116" cy="85" r="36" fill="#fff1b5"/>
+      <path fill="var(--mid)" d="M0 88Q48 120 98 110T200 86V200H0"/>
+      <path fill="var(--near)" d="M0 144Q68 100 114 121T200 128V200H0"/>
+      <path fill="var(--base)" d="M0 130Q62 166 116 143T200 122V200H0"/>
+      <path stroke="#ffdb95" fill="none" d="M30 148Q85 171 152 136M32 154Q81 178 162 135"/>
+    </g>
+    <g id="boat">
+      <circle cx="98" cy="83" r="33" fill="#ffce7d"/>
+      <path fill="var(--mid)" d="M0 100L40 89L73 112L151 106L200 83V200H0"/>
+      <path fill="#fff3d6" d="M102 59V121H64Q94 100 102 59M106 73L133 121H106"/>
+      <path fill="var(--base)" d="M56 122Q100 129 142 122L130 137H70Z"/>
+      <path id="wave" fill="var(--near)" stroke="#c9eff3" d="M0 134q13-9 26 0t26 0t26 0t26 0t26 0t26 0t26 0t26 0v80H0"/>
+      <use href="#wave" y="12"/><use href="#wave" y="24"/><use href="#wave" y="36"/>
+    </g>
+    <g id="hills">
+      <circle cx="72" cy="76" r="22" fill="#fff1b5"/>
+      <path fill="var(--mid)" d="M0 92L24 75L42 90L65 66L106 102L144 74L200 102V200H0"/>
+      <path fill="var(--near)" d="M0 80L89 120L122 107L200 93V200H0"/>
+    </g>
+    <g id="pines" fill="var(--base)">
+      <path d="M0 121Q57 165 124 129T200 120V200H0"/>
+      <path id="pine" d="M18 65L6 101H11L1 123H7L-3 140H39L29 123H35L25 101H30Z"/>
+      <use href="#pine" x="21" y="16"/><use href="#pine" x="143" y="5"/><use href="#pine" x="167" y="-12"/>
+    </g>
+    <g id="lake">
+      <use href="#hills"/>
+      <path fill="var(--mid)" d="M0 114H200V200H0"/>
+      <path stroke="#ffe2ae" stroke-width="1.6" d="M52 118h31m-42 5h35m-20 6h38m-48 6h28"/>
+      <use href="#pines"/>
+    </g>
+    <g id="house">
+      <use href="#hills"/>
+      <path fill="var(--base)" d="M61 134V96L75 81L89 96H109V87L123 73L139 87V134Z"/>
+      <path stroke="#ffc981" stroke-width="4" d="M72 103v8m10-8v8m14-8v8m22-9v8m10-8v8m-5-22v7"/>
+      <use href="#pines"/>
+    </g>
+  </defs>
+</svg>
+<template id="art">
+  <svg class="art" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use/></svg>
+</template>
+
+<script>
+  const $ = selector => document.querySelector(selector)
+  const demo = new URLSearchParams(location.search).get('demo')
+  if (demo === 'collection' || demo === 'composition') {
+    $('main').classList.add('embedded')
+    for (const section of document.querySelectorAll('section')) section.hidden = section.id !== demo
+  }
+
+  function element(tag, text = '') {
+    const node = document.createElement(tag)
+    node.textContent = text
+    return node
+  }
+
+  function artwork(color, shape) {
+    const svg = $('#art').content.firstElementChild.cloneNode(true)
+    svg.classList.add(color)
+    svg.querySelector('use').setAttribute('href', '#' + shape)
+    return svg
+  }
+
+  function cover(book) {
+    const span = element('span')
+    span.className = 'cover'
+    span.append(artwork(book.color, book.shape), element('b', book.title))
+    return span
+  }
+
+  // #region books
+  const books = [
+    { id: 40, title: 'Dune', author: 'Frank Herbert', color: 'dune', shape: 'desert' },
+    { id: 41, title: 'Walden', author: 'Henry David Thoreau', color: 'pond', shape: 'lake' },
+    { id: 42, title: 'The Odyssey', author: 'Homer', color: 'sea', shape: 'boat' },
+    { id: 43, title: 'Jane Eyre', author: 'Charlotte Brontë', color: 'moor', shape: 'house' }
+  ]
+  const order = [...books]
+  let selectedId = 42
+  // #endregion books
+
+  // #region render
+  function renderBooks() {
+    const grid = $('#covers')
+    const body = $('tbody')
+    grid.replaceChildren()
+    body.replaceChildren()
+    for (const book of order) {
+      const card = element('button')
+      card.setAttribute('aria-label', book.title)
+      card.append(cover(book))
+      const title = element('button', book.title)
+      for (const button of [card, title]) button.dataset.id = book.id
+
+      grid.append(card)
+      const row = body.insertRow()
+      row.insertCell().append(title)
+      row.insertCell().textContent = book.author
+      row.insertCell().textContent = book.id
+    }
+    showSelection()
+  }
+  // #endregion render
+
+  // #region selection
+  function showSelection() {
+    const index = order.findIndex(book => book.id === selectedId)
+    const grid = !$('#covers').hidden
+    for (const button of document.querySelectorAll('#reading [data-id]')) {
+      button.setAttribute('aria-pressed', Number(button.dataset.id) === selectedId)
+    }
+    $('#mode').textContent = grid ? 'CSS Grid' : '<table>'
+    $('#title').textContent = order[index].title
+    $('#author').textContent = order[index].author
+    $('#index').textContent = index
+    $('#row').textContent = grid ? Math.floor(index / 2) : index
+    $('#column').hidden = $('#columnLabel').hidden = !grid
+    $('#column').textContent = index % 2
+    $('#bookId').textContent = selectedId
+    $('#event').textContent = `order[${index}].id → ${selectedId}`
+  }
+
+  $('#reading').addEventListener('click', event => {
+    const button = event.target.closest('button[data-id]')
+    if (!button) return
+    selectedId = Number(button.dataset.id)
+    showSelection()
+  })
+  // #endregion selection
+
+  // #region switch
+  function showGrid(grid) {
+    $('#covers').hidden = !grid
+    $('table').hidden = grid
+    $('#gridMode').setAttribute('aria-pressed', grid)
+    $('#tableMode').setAttribute('aria-pressed', !grid)
+    showSelection()
+  }
+  $('#gridMode').onclick = () => showGrid(true)
+  $('#tableMode').onclick = () => showGrid(false)
+  $('#reverse').onclick = () => {
+    order.reverse()
+    renderBooks()
+  }
+  renderBooks()
+  // #endregion switch
+
+  // #region queue
+  const queue = [42, 40, 43]
+  function showQueue() {
+    const shelf = $('#shelf')
+    shelf.replaceChildren()
+    for (const id of queue) {
+      const book = books.find(book => book.id === id)
+      const item = element('li')
+      const label = element('span', book.title)
+      label.append(element('small', book.author))
+      const thumbnail = cover(book)
+      thumbnail.setAttribute('aria-hidden', 'true')
+      item.append(thumbnail, label)
+      shelf.append(item)
+    }
+    shelf.scrollLeft = 0
+    shelf.hidden = queue.length === 0
+    $('#empty').hidden = queue.length > 0
+    $('#count').textContent = queue.length
+    $('#ids').textContent = queue.join(' → ') || 'Empty'
+  }
+  for (const book of books) {
+    const button = element('button')
+    button.setAttribute('aria-label', book.title + ' by ' + book.author)
+    const label = element('span', book.title)
+    label.append(element('small', book.author))
+    button.append(label)
+    button.setAttribute('aria-pressed', queue.includes(book.id))
+    button.onclick = () => {
+      const index = queue.indexOf(book.id)
+      if (index < 0) queue.unshift(book.id)
+      else queue.splice(index, 1)
+      button.setAttribute('aria-pressed', index < 0)
+      showQueue()
+    }
+    $('#catalog').append(button)
+  }
+  showQueue()
+  // #endregion queue
+
+  const scenes = [
+    ['Arrakis', 1.39, 'dune', 'desert'],
+    ['Walden Pond', 0.82, 'pond', 'lake'],
+    ['Ithaca', 1.08, 'sea', 'boat'],
+    ['Thornfield', 1.26, 'moor', 'house'],
+    ['Concord', 0.76, 'forest', 'lake'],
+    ['Caladan', 1.12, 'dusk', 'lake'],
+    ['The Moors', 0.94, 'autumn', 'house'],
+    ['Aegean Sea', 1.32, 'isles', 'boat']
+  ]
+  const atlas = $('#atlas')
+  let expanded = null
+  let preferredColumns = null
+  const tiles = scenes.map(([name, ratio, color, shape]) => {
+    const tile = element('button')
+    tile.setAttribute('aria-label', name)
+    tile.append(artwork(color, shape), element('span', name))
+    tile.onclick = () => {
+      expanded = expanded === tile ? null : tile
+      layout()
+    }
+    atlas.append(tile)
+    return { tile, ratio }
+  })
+
+  // #region waterfall
+  function waterfall(heights, columns, width, gap) {
+    const bottoms = Array(columns).fill(0)
+    const positions = heights.map(height => {
+      const y = Math.min(...bottoms)
+      const column = bottoms.indexOf(y)
+      const x = column * (width + gap)
+      bottoms[column] = y + height + gap
+      return { x, y }
+    })
+    return { positions, height: Math.max(0, Math.max(...bottoms) - gap) }
+  }
+  // #endregion waterfall
+
+  // #region layout
+  function layout() {
+    const available = atlas.getBoundingClientRect().width
+    if (!available) return
+    const columns = preferredColumns ?? (available < 480 ? 2 : 3)
+    const gap = parseFloat(getComputedStyle(atlas).columnGap)
+    const width = (available - (columns - 1) * gap) / columns
+    const heights = tiles.map(({ tile, ratio }) =>
+      Math.round(Math.max(120, width) * ratio) + (expanded === tile ? 84 : 0)
+    )
+    const packed = atlas.classList.contains('waterfall')
+      ? waterfall(heights, columns, width, gap) : null
+
+    atlas.style.setProperty('--columns', columns)
+    atlas.style.height = packed ? packed.height + 'px' : ''
+    tiles.forEach(({ tile }, i) => {
+      tile.style.height = heights[i] + 'px'
+      tile.style.width = packed ? width + 'px' : ''
+      tile.style.left = packed ? packed.positions[i].x + 'px' : ''
+      tile.style.top = packed ? packed.positions[i].y + 'px' : ''
+      tile.setAttribute('aria-pressed', tile === expanded)
+    })
+    showPlacement(columns, width, gap)
+  }
+  // #endregion layout
+
+  function showPlacement(columns, width, gap) {
+    for (const button of $('#columns').children) {
+      button.setAttribute('aria-pressed', Number(button.textContent) === columns)
+    }
+    const fourth = tiles[3].tile
+    const column = Math.round(fourth.offsetLeft / (width + gap)) + 1
+    $('#placement').textContent = `Thornfield · Column ${column} · y = ${fourth.offsetTop} px`
+  }
+
+  function setWaterfall(enabled) {
+    atlas.classList.toggle('waterfall', enabled)
+    $('#waterfall').setAttribute('aria-pressed', enabled)
+    $('#aligned').setAttribute('aria-pressed', !enabled)
+    layout()
+  }
+  $('#waterfall').onclick = () => setWaterfall(true)
+  $('#aligned').onclick = () => setWaterfall(false)
+  for (const button of $('#columns').children) {
+    button.onclick = () => {
+      preferredColumns = Number(button.textContent)
+      layout()
+    }
+  }
+
+  // #region resize
+  let previousWidth
+  new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === previousWidth) return
+    previousWidth = entry.contentRect.width
+    layout()
+  }).observe(atlas)
+  // #endregion resize
+</script>
+</body>
+</html>

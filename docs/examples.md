@@ -33,6 +33,12 @@ Six small JavaScript programs follow one reading list. Run a diagram in your bro
 
 [Mixed layouts and waterfall grids](/android/mixed-layouts) combines a horizontal shelf, resizable tiles and full-width rows. Compare a staggered grid with an aligned grid using the same data.
 
+## Try HTML5, CSS and JavaScript
+
+[Collection and table views](/web/collection-table-views) switches between a CSS grid of covers and an HTML table. Reverse the books and track the selected ID.
+
+[Compositional layouts](/web/compositional-layouts) combines a scrolling shelf, a waterfall and full-width rows. Compare JavaScript placement with CSS Grid, then download both demos as one offline HTML file.
+
 ## Run a trace
 
 With Node.js 22 and a checkout of the [public repository](https://github.com/DevArchLab/devarchlab.github.io), run this command from the repository root. The examples use only built-in JavaScript features.
