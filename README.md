@@ -6,7 +6,24 @@ The site builds from `docs/`. Retired lessons are preserved in `docs-archive/` o
 
 ## Development
 
-Use Node.js 22. Run `npm test` for the dependency-free scenario tests. To develop the site, run `npm ci` and `npm run dev`. Use `npm run build` followed by `npm run preview` for a production preview.
+Use Node.js 22. Run `npm test` for the dependency-free scenario tests.
+
+### Run the handbook locally
+
+From the repository root, run `npm ci` on first setup or after the lockfile changes. Choose one of the following modes, then open [http://127.0.0.1:4298](http://127.0.0.1:4298). Press **Ctrl+C** in the terminal to stop the server before switching modes.
+
+**Development** updates the browser as you edit the lessons.
+
+```sh
+npm run dev -- --host 127.0.0.1 --port 4298 --strictPort
+```
+
+**Production preview** serves the built handbook. Rebuild after editing to see your changes.
+
+```sh
+npm run build
+./node_modules/.bin/vite preview --outDir docs/.vitepress/dist --host 127.0.0.1 --port 4298 --strictPort
+```
 
 Both `dev` and `build` use the `zip` command to package the Java and XML sample from `examples/android-views/`. After editing the sample with the dev server running, run `npm run sample:android` to refresh the download.
 
