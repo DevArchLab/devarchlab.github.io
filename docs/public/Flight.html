@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balloon flight</title>
+<style>
+  body { max-width: 48rem; margin: 1rem auto; font: 1rem system-ui; color-scheme: light dark }
+  video { width: 100%; aspect-ratio: 16 / 9; background: black }
+  button { padding: .75rem; margin: .5rem }
+</style>
+<video controls playsinline preload="metadata" src="balloon.mp4"
+  aria-label="Silent balloon flight"></video>
+<button disabled>Jump to 6 s</button>
+<span role="status">Loading</span>
+<script>
+  const video = document.querySelector('video')
+  const jump = document.querySelector('button')
+  const readout = document.querySelector('span')
+
+  function update(event) {
+    jump.disabled = !!video.error || !(video.duration > 6)
+    readout.textContent = video.error ? 'Cannot play balloon.mp4' : event.type
+  }
+
+  for (const name of ['loadedmetadata', 'playing', 'pause', 'waiting',
+                      'seeking', 'seeked', 'ended', 'error']) {
+    video.addEventListener(name, update)
+  }
+  jump.addEventListener('click', () => { video.currentTime = 6 })
+</script>
+</html>

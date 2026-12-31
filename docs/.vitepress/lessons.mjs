@@ -1,11 +1,12 @@
 // Each topic appears once in the menu. Its links follow the current implementation.
 export const topics = [
-  { id: 'collection', text: 'Collection & table views', description: 'Switch between a grid and a table. Follow a selected book as the order changes.' },
-  { id: 'composition', text: 'Compositional layouts', description: 'Combine a horizontal shelf, a waterfall grid and full-width rows. Expand a tile to see what moves.' }
+  { id: 'collection', group: 'Lists & grids', text: 'Collection & table views', description: 'Switch between a grid and a table. Follow a selected book as the order changes.' },
+  { id: 'composition', group: 'Lists & grids', text: 'Compositional layouts', description: 'Combine a horizontal shelf, a waterfall grid and full-width rows. Expand a tile to see what moves.' },
+  { id: 'video', group: 'Media', text: 'Video player', description: 'Pause a balloon flight, jump to six seconds and follow the playback events.' }
 ]
 
-const standard = { collection: 'collection-table-views', composition: 'compositional-layouts' }
-const mixed = { collection: 'grids-and-lists', composition: 'mixed-layouts' }
+const standard = { video: 'video-player', collection: 'collection-table-views', composition: 'compositional-layouts' }
+const mixed = { video: 'video-player', collection: 'grids-and-lists', composition: 'mixed-layouts' }
 
 export const implementations = [
   { base: '/ios/', platform: 'iOS', name: 'UIKit', language: 'Swift', pages: standard },
@@ -23,12 +24,13 @@ export function topicLink(implementation, id) {
 function menu(implementation) {
   return [{
     text: 'UI components',
-    items: [{
-      text: 'Lists & grids',
-      link: '/',
+    link: '/',
+    items: [...new Set(topics.map(topic => topic.group))].map(group => ({
+      text: group,
       collapsed: false,
-      items: topics.map(({ id, text }) => ({ text, link: topicLink(implementation, id) }))
-    }]
+      items: topics.filter(topic => topic.group === group)
+        .map(({ id, text }) => ({ text, link: topicLink(implementation, id) }))
+    }))
   }]
 }
 

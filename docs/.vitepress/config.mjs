@@ -3,7 +3,7 @@ import { sidebar } from './lessons.mjs'
 
 export default defineConfig({
   title: 'DevArchLab',
-  description: 'Compare collection views, tables and waterfall layouts across iOS, Android and the web.',
+  description: 'Compare collection views, tables, waterfall layouts and video playback across iOS, Android and the web.',
   head: [['link', { rel: 'icon', href: '/mark.svg' }]],
   themeConfig: {
     logo: '/mark.svg',

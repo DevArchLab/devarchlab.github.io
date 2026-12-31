@@ -1,6 +1,6 @@
 # DevArchLab
 
-[Read the handbook](https://devarchlab.github.io/) to compare lists, grids and waterfall layouts across iOS, Android and the web.
+[Read the handbook](https://devarchlab.github.io/) to compare lists, grids, waterfall layouts and video playback across iOS, Android and the web.
 
 The site builds from `docs/`. Retired lessons are preserved in `docs-archive/` outside the published site.
 
